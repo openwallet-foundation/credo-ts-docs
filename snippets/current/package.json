@@ -37,7 +37,7 @@
     "@openwallet-foundation/askar-react-native": "0.6.1",
     "@openwallet-foundation/askar-shared": "0.6.1",
     "@owf/mdoc": "^0.8.2",
-    "drizzle-orm": "^0.45.4",
+    "drizzle-orm": "^0.45.2",
     "expo": "~56.0.23",
     "expo-mdoc-data-transfer": "^0.2.0",
     "expo-secure-store": "~56.0.4",
