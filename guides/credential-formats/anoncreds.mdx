@@ -52,6 +52,8 @@ Each registry handles the identifiers of one DID method, and Credo uses the firs
 | `HederaAnonCredsRegistry` | `@credo-ts/hedera/anoncreds` | `did:hedera` | [Hedera](../extensions/hedera.mdx) |
 | `WebVhAnonCredsRegistry` | `@credo-ts/webvh/anoncreds` | `did:webvh` | [did:webvh](../dids-and-trust/webvh.mdx) |
 
+AnonCreds identifiers must be fully qualified. Credo doesn't support unqualified (legacy) Indy identifiers such as `Th7MpTaRZVRYnPiabds81Y:2:name:1.0`: use their `did:indy` form.
+
 The cheqd, Hedera, Indy VDR and did:webvh packages have `@credo-ts/anoncreds` as an optional peer dependency, so install it yourself. Hedera also needs `@hiero-did-sdk/anoncreds`. To register objects on Indy, the issuer needs a `did:indy`.
 
 ## Register a schema
