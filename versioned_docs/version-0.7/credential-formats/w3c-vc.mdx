@@ -23,7 +23,8 @@ Use the variant your ecosystem or verifiers ask for. Without such a requirement:
 
 - Over OpenID4VC, use data model 1.1 as JWT (`jwt_vc_json`). Use 2.0 as SD-JWT (`vc+sd-jwt`) when you need selective disclosure.
 - Over DIDComm, use 1.1 as JSON-LD (`ldp_vc`), the only 1.1 variant that DIDComm can issue, or 2.0 as SD-JWT for selective disclosure.
-- Avoid 2.0 as plain JWT and with Data Integrity. Credo can't exchange `vc+jwt` over any protocol, can't present `di_vc` over any protocol, and doesn't check the issuer trust and validity period of `di_vc` credentials.
+- Avoid 2.0 as plain JWT. Credo can't exchange `vc+jwt` over any protocol.
+- 2.0 with Data Integrity (`di_vc`) is experimental. You can issue it over DIDComm and sign and verify it, for example to try out an ecosystem that uses it, but Credo can't present it over any protocol and doesn't check its validity period.
 
 If you don't need W3C VCs, [SD-JWT VC](./sd-jwt-vc.mdx) is simpler and has selective disclosure.
 

@@ -96,9 +96,15 @@ The RFC 0809 format issues VCDM 1.1 and 2.0 credentials. The first `@context` en
 
 :::
 
-A VCDM 1.1 credential gets a Linked Data signature, as with the JSON-LD format. A VCDM 2.0 credential gets a Data Integrity proof with `eddsa-jcs-2022`, the only cryptosuite Credo registers, so the issuer needs an Ed25519 key. The exchange always starts with an offer.
+The proof a credential gets depends on the data model and the binding:
 
-Binding with `didCommSignedAttachmentBinding` works as in the RFC 0881 format, but the issuer doesn't derive `credentialSubject.id` from it. Put the holder's DID in the offer, or pass `credentialSubjectId` to `acceptRequest`; without a subject id, auto-accept doesn't issue the credential. The `anonCredsLinkSecretBinding` option issues AnonCreds credentials in W3C format, see [AnonCreds with DIDComm](./anoncreds.mdx#anoncreds-in-w3c-format).
+- A VCDM 1.1 credential with `anonCredsLinkSecretBinding` is an AnonCreds credential in W3C format. It gets a `DataIntegrityProof` with the `anoncreds-2023` cryptosuite, which AnonCreds creates and verifies, see [AnonCreds with DIDComm](./anoncreds.mdx#anoncreds-in-w3c-format).
+- A VCDM 1.1 credential without it gets a Linked Data signature, as with the JSON-LD format.
+- A VCDM 2.0 credential gets a Data Integrity proof with `eddsa-jcs-2022`, the only other cryptosuite Credo supports, so the issuer needs an Ed25519 key. Use VCDM 2.0 for Data Integrity credentials that aren't AnonCreds credentials.
+
+The exchange always starts with an offer.
+
+Binding with `didCommSignedAttachmentBinding` works as in the RFC 0881 format, but the issuer doesn't derive `credentialSubject.id` from it. Put the holder's DID in the offer, or pass `credentialSubjectId` to `acceptRequest`; without a subject id, auto-accept doesn't issue the credential.
 
 `@credo-ts/anoncreds` also exports this service as `DataIntegrityDidCommCredentialFormatService`. That alias is deprecated and removed in 0.8: import `DidCommDataIntegrityCredentialFormatService` from `@credo-ts/didcomm`.
 

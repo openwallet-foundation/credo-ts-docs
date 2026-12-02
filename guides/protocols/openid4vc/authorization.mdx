@@ -127,7 +127,7 @@ With a chained authorization server, holders talk to Credo's authorization serve
 - Credo exchanges the code at your identity provider with `clientAuthentication`. Register `<baseUrl>/<issuerId>/redirect` as the redirect URI of that client.
 - `scopesMapping` maps each credential scope to the scopes Credo requests from your identity provider. To decide per session instead, use the `getChainedAuthorizationRequestParameters` callback in the issuer module config.
 - Set `redirectUris` to the redirect URIs of the wallets you accept. Without it, Credo accepts any redirect URI.
-- Credo uses DPoP towards your identity provider when the provider advertises it. Configure it with `dpop`: `requireServerSupport: true` fails the authorization when the provider doesn't support DPoP, `keyId` selects the KMS key, and `signingAlgValuesSupported` limits the algorithms. Without `keyId`, Credo creates a key per session, and deletes it when you delete the session.
+- Credo uses DPoP towards your identity provider when the provider advertises it, and continues without DPoP when it doesn't (`requireServerSupport: false`, the default). Configure it with `dpop`: `requireServerSupport: true` fails the authorization when the provider doesn't support DPoP, `keyId` selects the KMS key, and `signingAlgValuesSupported` limits the algorithms. Without `keyId`, Credo creates a key per session, and deletes it when you delete the session.
 
 In the mapper, the token response of your identity provider, including an `id_token`, is in `issuanceSession.chainedIdentity.externalAccessTokenResponse`. A chained flow can't be combined with presentation during issuance.
 
